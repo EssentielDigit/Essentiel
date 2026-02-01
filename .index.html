@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Digital Growth Library – Ebooks & Outils PDF Premium</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    color: #2c3e50;
+    line-height: 1.6;
+}
+
+/* Header avec photo de profil */
+.header {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 60px 20px 80px;
+    text-align: center;
+    position: relative;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+}
+
+.profile-section {
+    margin-bottom: 30px;
+}
+
+.profile-photo {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    border: 5px solid white;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    object-fit: cover;
+    margin-bottom: 20px;
+    background: white;
+    display: inline-block;
+}
+
+/* Placeholder pour la photo */
+.profile-photo-placeholder {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    border: 5px solid white;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    margin: 0 auto 20px;
+    background: linear-gradient(135deg, #e0e0e0 0%, #f5f5f5 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 48px;
+    color: #999;
+}
+
+.header h1 {
+    font-size: 48px;
+    margin-bottom: 15px;
+    font-weight: 700;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+}
+
+.header .subtitle {
+    font-size: 20px;
+    opacity: 0.95;
+    max-width: 800px;
+    margin: 0 auto;
+    font-weight: 300;
+}
+
+/* Container principal */
+.container {
+    max-width: 1200px;
+    margin: -50px auto 0;
+    padding: 0 20px 60px;
+    position: relative;
+}
+
+/* Section d'introduction */
+.intro-card {
+    background: white;
+    padding: 50px;
+    border-radius: 20px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+    margin-bottom: 60px;
+    text-align: center;
+}
+
+.intro-card h2 {
+    font-size: 32px;
+    color: #667eea;
+    margin-bottom: 20px;
+}
+
+.intro-card p {
+    font-size: 18px;
+    color: #555;
+    line-height: 1.8;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+/* Section titre */
+.section-title {
+    font-size: 36px;
+    text-align: center;
+    margin: 80px 0 50px;
+    color: #2c3e50;
+    font-weight: 700;
+    position: relative;
+}
+
+.section-title::after {
+    content: '';
+    display: block;
+    width: 100px;
+    height: 4px;
+    background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+    margin: 15px auto 0;
+    border-radius: 2px;
+}
+
+/* Grille de produits */
+.products {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 35px;
+    margin-top: 50px;
+}
+
+/* Cartes produits */
+.card {
+    background: white;
+    padding: 40px 35px;
+    border-radius: 20px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.08);
+    transition: all 0.3s ease;
+    border: 1px solid #f0f0f0;
+    position: relative;
+    overflow: hidden;
+}
+
+.card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 5px;
+    background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+}
+
+.card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 50px rgba(102, 126, 234, 0.2);
+}
+
+.card h3 {
+    font-size: 24px;
+    margin-bottom: 15px;
+    color: #2c3e50;
+    font-weight: 600;
+}
+
+.card p {
+    font-size: 16px;
+    color: #666;
+    margin-bottom: 20px;
+    line-height: 1.7;
+}
+
+.price {
+    font-size: 32px;
+    font-weight: 700;
+    color: #667eea;
+    margin: 25px 0;
+    text-align: center;
+}
+
+/* Boutons */
+.buttons {
+    margin-top: 30px;
+}
+
+button {
+    width: 100%;
+    padding: 16px;
+    font-size: 16px;
+    font-weight: 600;
+    border: none;
+    cursor: pointer;
+    margin-top: 12px;
+    border-radius: 12px;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.btn-card {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+}
+
+.btn-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+}
+
+.btn-mobile {
+    background: linear-gradient(135deg, #0f9d58 0%, #0d8347 100%);
+    color: white;
+    box-shadow: 0 5px 15px rgba(15, 157, 88, 0.3);
+}
+
+.btn-mobile:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(15, 157, 88, 0.4);
+}
+
+/* Section formations */
+.coming-soon {
+    background: white;
+    padding: 50px;
+    border-radius: 20px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.08);
+    text-align: center;
+    margin-top: 60px;
+    border: 2px dashed #667eea;
+}
+
+.coming-soon h2 {
+    font-size: 32px;
+    color: #667eea;
+    margin-bottom: 20px;
+}
+
+.coming-soon p {
+    font-size: 18px;
+    color: #666;
+}
+
+/* Badge "Nouveau" */
+.badge-new {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    color: white;
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+/* Footer */
+.footer {
+    background: white;
+    text-align: center;
+    margin-top: 80px;
+    padding: 40px 20px;
+    border-radius: 20px 20px 0 0;
+    box-shadow: 0 -10px 40px rgba(0,0,0,0.05);
+}
+
+.footer p {
+    font-size: 15px;
+    color: #777;
+    margin-bottom: 10px;
+}
+
+.footer-links {
+    margin-top: 20px;
+}
+
+.footer-links a {
+    color: #667eea;
+    text-decoration: none;
+    margin: 0 15px;
+    font-weight: 600;
+}
+
+.footer-links a:hover {
+    text-decoration: underline;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .header h1 {
+        font-size: 36px;
+    }
+    
+    .header .subtitle {
+        font-size: 18px;
+    }
+    
+    .profile-photo, .profile-photo-placeholder {
+        width: 120px;
+        height: 120px;
+    }
+    
+    .intro-card {
+        padding: 30px 20px;
+    }
+    
+    .section-title {
+        font-size: 28px;
+    }
+    
+    .products {
+        grid-template-columns: 1fr;
+    }
+    
+    .card {
+        padding: 30px 25px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Header avec photo de profil -->
+<div class="header">
+    <div class="profile-section">
+        <!-- REMPLACEZ LE DIV CI-DESSOUS PAR CETTE LIGNE POUR AJOUTER VOTRE PHOTO -->
+        <!-- <img src="CHEMIN_VERS_VOTRE_PHOTO.jpg" alt="Photo de profil" class="profile-photo"> -->
+        
+        <!-- Placeholder (à supprimer quand vous ajoutez votre photo) -->
+        <div class="profile-photo-placeholder">
+            👤
+        </div>
+    </div>
+    <h1>Digital Growth Library</h1>
+    <p class="subtitle">Outils Digitaux Premium pour Transformer Votre Vie et Atteindre Vos Objectifs</p>
+</div>
+
+<!-- Container principal -->
+<div class="container">
+
+    <!-- Carte d'introduction -->
+    <div class="intro-card">
+        <h2>✨ Bienvenue dans Votre Espace de Croissance</h2>
+        <p>Découvrez une collection exclusive d'ebooks de développement personnel, d'agendas PDF, de trackers financiers et d'outils de gestion conçus avec soin pour vous accompagner vers la clarté, la discipline et la réussite. Chaque produit est pensé pour vous offrir des résultats concrets et mesurables.</p>
+    </div>
+
+    <!-- Section produits -->
+    <h2 class="section-title">📘 Nos Produits Digitaux Premium</h2>
+
+    <div class="products">
+
+        <!-- PRODUIT 1 -->
+        <div class="card">
+            <span class="badge-new">Nouveau</span>
+            <h3>🧠 Ebook – Développement Personnel</h3>
+            <p>Un guide pratique et complet pour renforcer votre mindset, développer une discipline mentale inébranlable et cultiver la clarté intérieure au quotidien.</p>
+            <div class="price">19 €</div>
+            <div class="buttons">
+                <button class="btn-card" onclick="window.location.href='LIEN_CARTE_1'">
+                    💳 Payer par Carte / PayPal
+                </button>
+                <button class="btn-mobile" onclick="window.location.href='LIEN_MOBILE_1'">
+                    📱 Payer par Mobile Money
+                </button>
+            </div>
+        </div>
+
+        <!-- PRODUIT 2 -->
+        <div class="card">
+            <h3>📅 Agenda PDF – Organisation & Productivité</h3>
+            <p>Agenda numérique structuré et élégant pour planifier efficacement vos journées, semaines et objectifs à long terme. Boost immédiat de productivité garanti.</p>
+            <div class="price">15 €</div>
+            <div class="buttons">
+                <button class="btn-card" onclick="window.location.href='LIEN_CARTE_2'">
+                    💳 Payer par Carte / PayPal
+                </button>
+                <button class="btn-mobile" onclick="window.location.href='LIEN_MOBILE_2'">
+                    📱 Payer par Mobile Money
+                </button>
+            </div>
+        </div>
+
+        <!-- PRODUIT 3 -->
+        <div class="card">
+            <h3>💰 Tracker Financier & Suivi des Dépenses</h3>
+            <p>Suite complète d'outils PDF professionnels pour gérer votre budget, analyser vos dépenses et atteindre vos objectifs financiers avec méthode et sérénité.</p>
+            <div class="price">22 €</div>
+            <div class="buttons">
+                <button class="btn-card" onclick="window.location.href='LIEN_CARTE_3'">
+                    💳 Payer par Carte / PayPal
+                </button>
+                <button class="btn-mobile" onclick="window.location.href='LIEN_MOBILE_3'">
+                    📱 Payer par Mobile Money
+                </button>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Section formations à venir -->
+    <div class="coming-soon">
+        <h2>🎓 Formations Premium (Bientôt Disponibles)</h2>
+        <p>Des formations digitales complètes et immersives sur le mindset entrepreneurial, la discipline personnelle, la gestion financière avancée et bien plus encore seront bientôt accessibles. Restez connecté !</p>
+    </div>
+
+</div>
+
+<!-- Footer -->
+<div class="footer">
+    <p><strong>✅ Produits digitaux premium</strong> – Accès immédiat après paiement – Support par email sous 24h</p>
+    <p>🔒 Paiement 100% sécurisé | 📧 contact@votreemail.com</p>
+    <div class="footer-links">
+        <a href="#">Conditions d'utilisation</a>
+        <a href="#">Politique de confidentialité</a>
+        <a href="#">Contact</a>
+    </div>
+</div>
+
+</body>
+</html>
